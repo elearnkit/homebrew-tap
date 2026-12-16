@@ -1,8 +1,8 @@
 class ElearningParser < Formula
   desc "Parse SCORM, AICC, cmi5 and xAPI course packages into JSON"
   homepage "https://elearnkit.dev/"
-  url "https://static.crates.io/crates/elearning-parser/elearning-parser-0.1.0.crate"
-  sha256 "5929c5eec5f955f5dcc5f7348dc5701c94f146e7fcba158df5ffe9d4aab8a742"
+  url "https://static.crates.io/crates/elearning-parser/elearning-parser-0.1.1.crate"
+  sha256 "22ccd47b38801e98eee373c74cee748e02ab0dedb00e9a8c3de9356ea5e72008"
   license "Apache-2.0"
 
   depends_on "rust" => :build
