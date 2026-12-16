@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -29,6 +29,23 @@ jobs:
           if grep -q '  bottle do' "$(brew --repository elearnkit/tap)/Formula/elearning-parser.rb"; then
             brew install --force-bottle "$formula"
           else
+            if [[ "$RUNNER_OS" == macOS && "$RUNNER_ARCH" == X64 ]]; then
+              # Homebrew no longer bottles the Rust compiler for Intel Macs.
+              # Use the runner toolchain for this build of the same verified crate.
+              export TOOLCHAIN_BIN
+              TOOLCHAIN_BIN=$(dirname "$(rustup which rustc)")
+              file="$(brew --repository elearnkit/tap)/Formula/elearning-parser.rb"
+              cp "$file" "$RUNNER_TEMP/source.rb"
+              trap 'cp "$RUNNER_TEMP/source.rb" "$file"' EXIT
+              python3 - "$file" <<'PYTHON'
+            import os, sys
+            from pathlib import Path
+            path = Path(sys.argv[1])
+            setup = '    ENV.prepend_path "PATH", "' + os.environ['TOOLCHAIN_BIN'] + '"'
+            text = path.read_text().replace('  depends_on "rust" => :build', '')
+            path.write_text(text.replace('    system "cargo"', setup + '\n    system "cargo"'))
+            PYTHON
+            fi
             brew install --build-bottle "$formula"
             brew test "$formula"
             version=$(brew list --versions "$formula" | awk '{print $2}')
