@@ -35,3 +35,16 @@ audit and sample course test pass on Linux and macOS.
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Building bottles
+
+Remove the previous bottle block when updating the source version. The Formula
+workflow builds and reinstalls a local bottle on each native runner. Download
+the four successful artifacts, use the single-hyphen filenames from their
+JSON metadata for the release assets, and attach them to the tap release
+matching the crate version. Check out the source version in the installed
+tap at `$(brew --repository elearnkit/tap)`. Run
+`brew bottle --merge --write --no-commit /path/to/*.bottle.json` from that
+tap. This modifies its installed formula. If the release branch is in a
+separate clone, copy the updated formula there before committing it. With
+a bottle block present, CI installs and tests the published bottles.
