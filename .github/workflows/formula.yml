@@ -38,13 +38,13 @@ jobs:
               cp "$file" "$RUNNER_TEMP/source.rb"
               trap 'cp "$RUNNER_TEMP/source.rb" "$file"' EXIT
               python3 - "$file" <<'PYTHON'
-            import os, sys
-            from pathlib import Path
-            path = Path(sys.argv[1])
-            setup = '    ENV.prepend_path "PATH", "' + os.environ['TOOLCHAIN_BIN'] + '"'
-            text = path.read_text().replace('  depends_on "rust" => :build', '')
-            path.write_text(text.replace('    system "cargo"', setup + '\n    system "cargo"'))
-            PYTHON
+          import os, sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          setup = '    ENV.prepend_path "PATH", "' + os.environ['TOOLCHAIN_BIN'] + '"'
+          text = path.read_text().replace('  depends_on "rust" => :build', '')
+          path.write_text(text.replace('    system "cargo"', setup + '\n    system "cargo"'))
+          PYTHON
             fi
             brew install --build-bottle "$formula"
             brew test "$formula"
