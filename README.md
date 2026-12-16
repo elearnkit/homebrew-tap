@@ -13,9 +13,9 @@ brew install elearnkit/tap/elearning-parser
 elearning-parser --summary course.zip
 ```
 
-Homebrew builds the CLI from the checksummed crates.io source package and
-installs Rust as a build dependency. The first installation may take a few
-minutes. Omit `--summary` for full metadata and validation results. The input
+Homebrew installs prebuilt CLI bottles for Apple Silicon on macOS Tahoe,
+Intel on macOS Sequoia, and Linux on ARM64 or x86_64. On other supported
+systems, Homebrew can build from the checksummed crate using Rust. Omit `--summary` for full metadata and validation results. The input
 can also be an extracted course directory.
 
 ## Update
