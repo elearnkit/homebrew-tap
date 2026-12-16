@@ -47,6 +47,11 @@ jobs:
           PYTHON
             fi
             brew install --build-bottle "$formula"
+            if [[ "$RUNNER_OS" == macOS && "$RUNNER_ARCH" == X64 ]]; then
+              # Keep the CI toolchain path out of the formula shipped in the bottle.
+              cp "$RUNNER_TEMP/source.rb" "$file"
+              cp "$file" "$(brew --prefix "$formula")/.brew/elearning-parser.rb"
+            fi
             brew test "$formula"
             version=$(brew list --versions "$formula" | awk '{print $2}')
             mkdir bottles
