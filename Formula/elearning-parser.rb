@@ -5,6 +5,14 @@ class ElearningParser < Formula
   sha256 "72add68753fba279c69295fb29066aec3c884e9c3c809ece726486268666200c"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/elearnkit/homebrew-tap/releases/download/v0.2.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "63bc6c93052e57ede3db4f751aaadc4143db38abb703701e5a2d1faa1a875631"
+    sha256 cellar: :any_skip_relocation, sequoia:      "805538701127bece86a5a1b6e538039af91375e58563a9510a9c1778db490979"
+    sha256 cellar: :any,                 arm64_linux:  "09c5f4e0b955c710b34b323f1d8edebe0a258317e368e66b47da63adf8ece2b8"
+    sha256 cellar: :any,                 x86_64_linux: "a00ccaab6fa8f5d9743d83c396ba83925a0e9834666b7bd683d2f45f94b33905"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
