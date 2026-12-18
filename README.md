@@ -25,6 +25,15 @@ brew update
 brew upgrade elearnkit/tap/elearning-parser
 ```
 
+### ZIP filenames in 0.2.1
+
+If external SCORM metadata goes missing after upgrading, check the path in
+`adlcp:location` against the XML filename. When a ZIP omits the UTF-8 flag,
+0.2.1 can interpret a filename as UTF-8 where 0.2.0 used CP437. For example,
+the same bytes can produce `café.xml` in 0.2.1 and `caf├⌐.xml` in 0.2.0.
+To make the package portable, use the same spelling in the manifest and
+archive, then recreate the ZIP with UTF-8 filenames and the UTF-8 flag set.
+
 ## Maintaining the formula
 
 After a Rust release, verify the published crate against its registry SHA-256.
